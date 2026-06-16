@@ -1,0 +1,11 @@
+{
+  "category": "7.7 Combined Flow Testing",
+  "run_id": "20260509_135701",
+  "created_at": "2026-05-09T13:59:46",
+  "video": "final_evidence/category_runs/7.7_Combined_Flow_Testing/20260509_135701/videos/7.7_Combined_Flow_Testing_20260509_135701.webm",
+  "screenshots": [
+    "final_evidence/category_runs/7.7_Combined_Flow_Testing/20260509_135701/screenshots/CAT-7.7-ldap-2fa-unavailable.png",
+    "final_evidence/category_runs/7.7_Combined_Flow_Testing/20260509_135701/screenshots/CAT-7.7-otp-2fa-start.png",
+    "final_evidence/category_runs/7.7_Combined_Flow_Testing/20260509_135701/screenshots/CAT-7.7-otp-2fa-success.png"
+  ]
+}

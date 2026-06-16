@@ -1,0 +1,11 @@
+{
+  "category": "7.4 Two-Factor Authentication TOTP",
+  "run_id": "20260508_190647",
+  "created_at": "2026-05-08T19:08:03",
+  "video": "final_evidence/category_runs/7.4_Two-Factor_Authentication_TOTP/20260508_190647/videos/7.4_Two-Factor_Authentication_TOTP_20260508_190647.webm",
+  "screenshots": [
+    "final_evidence/category_runs/7.4_Two-Factor_Authentication_TOTP/20260508_190647/screenshots/CAT-7.4-invalid-totp.png",
+    "final_evidence/category_runs/7.4_Two-Factor_Authentication_TOTP/20260508_190647/screenshots/CAT-7.4-skip-totp.png",
+    "final_evidence/category_runs/7.4_Two-Factor_Authentication_TOTP/20260508_190647/screenshots/CAT-7.4-valid-totp.png"
+  ]
+}

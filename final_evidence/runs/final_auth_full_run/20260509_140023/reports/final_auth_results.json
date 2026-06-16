@@ -1,0 +1,560 @@
+{
+  "started_at": "2026-05-09T14:00:23",
+  "constraints": [
+    "Used only documented test accounts.",
+    "Did not create users.",
+    "Did not modify roles or permissions.",
+    "Did not test SMS OTP or WhatsApp OTP.",
+    "DB changes were limited to Login Settings, documented identifiers/phones, known test password hash, counters, and generated OTP rows."
+  ],
+  "setup": {
+    "known_password_hash_prefix": "$2b$12$jw/E663Jeb8.l",
+    "known_totp_secret_set_for_users": [
+      1
+    ],
+    "primary_phase": {
+      "ls_id": 81,
+      "ls_allow_email": 1,
+      "ls_allow_phone": 1,
+      "ls_allow_username": 1,
+      "ls_enable_password_login": 1,
+      "ls_enable_otp_login": 1,
+      "ls_enable_ldap_login": 1,
+      "ls_otp_email_enabled": 1,
+      "ls_otp_sms_enabled": 0,
+      "ls_otp_whatsapp_enabled": 0,
+      "ls_enable_2fa": 1,
+      "ls_2fa_totp_enabled": 1,
+      "ls_2fa_email_otp_enabled": 0,
+      "ls_2fa_sms_otp_enabled": 0,
+      "ls_2fa_whatsapp_otp_enabled": 0,
+      "ls_max_login_retries": 5,
+      "ls_login_block_duration_sec": 900,
+      "ls_max_otp_retries": 5,
+      "ls_otp_expiry_sec": 300,
+      "ls_enable_captcha": 0,
+      "ls_max_captcha_attempts": 3,
+      "ls_active": 1,
+      "ls_version": 80
+    }
+  },
+  "api": [
+    {
+      "method": "GET",
+      "path": "/pre-login",
+      "status": 200,
+      "body": "{\"success\":true,\"data\":{\"identifiers\":{\"email\":true,\"phone\":true,\"username\":true},\"login_methods\":{\"password\":true,\"otp\":true,\"oauth\":{\"google\":{\"enabled\":true,\"configured\":true},\"microsoft\":{\"enabled\":false,\"configured\":true},\"github\":{\"enabled\":true,\"configured\":true},\"linkedin\":{\"enabled\":false,\"configured\":false},\"apple\":{\"enabled\":false,\"configured\":false}}},\"otp_channels\":[\"email\"],\"two_fa\":{\"enabled\":true,\"methods\":[\"totp\"]},\"captcha\":{\"enabled\":false,\"site_key\":\"\"},\"company\":{\"name\":\"test 121\",\"logo_url\":null,\"logo_filename\":null,\"login_page_logo\":true}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/pre-login",
+      "status": 200,
+      "body": "{\"success\":true,\"data\":{\"identifiers\":{\"email\":true,\"phone\":true,\"username\":true},\"login_methods\":{\"password\":true,\"otp\":true,\"oauth\":{\"google\":{\"enabled\":true,\"configured\":true},\"microsoft\":{\"enabled\":false,\"configured\":true},\"github\":{\"enabled\":true,\"configured\":true},\"linkedin\":{\"enabled\":false,\"configured\":false},\"apple\":{\"enabled\":false,\"configured\":false}}},\"otp_channels\":[\"email\"],\"two_fa\":{\"enabled\":false,\"methods\":[\"totp\"]},\"captcha\":{\"enabled\":true,\"site_key\":\"6Ld3H6ksAAAAAK6otRfwNBpwWmbFGw7Sk4E__3kh\"},\"company\":{\"name\":\"test 121\",\"logo_url\":null,\"logo_filename\":null,\"login_page_logo\":true}}}"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "TC-01-email-password",
+      "identifier": "test-admin@neuralit.com",
+      "url": "https://hoshi3.devel5.neuralit.com/dashboard",
+      "body": "Dashboard\nApproval\nHub\nReports\nSettings\nCalendar\nPeople\nLogout\n\nGood afternoon, Admin User!\n\nSaturday, May 9, 2026\n\nToday's Attendance\n\n02:00 PM, 09 May 2026\n\nTotal Hours\n00:00:00\nRemaining : 09:00 hrs\nPunched In at\n03:14 PM\nCheck Out\nAVG CHECK-OUT\n03:12 PM\nAVG HOURS\n5h 42 min\nAVG CHECK-IN\n09:31 AM\nON-TIME\n25.00 %\n\nAttendance Summary\n\nCurrent\nPrevious\nYearly\n1 on time\n0 work from home\n2 late attendance\n2 absent\n0 leave\n0 on duty\n3\nDAYS\n7\nWORKING\n\nDaily Productivity Summary\n\nPRODUCTIVE\nBREAK\nOVERTIME\n\nTOTAL WORKING\n\n00:00\n\nPRODUCTIVE\n\n00:00\n\nBREAK HOURS\n\n00:00\n\nOVERTIME\n\n00:00\n\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\n23:59\n\nUpcoming Holidays\n\nJUN\n30\n\nIkram Birthday\n\nTUESDAY\n\nTeam Leave\n\nDK\n\nDavid Kim\n\nAnnual Leave\n\nOct 28 - 30\n2 day\nMG\n\nMaria Garcia\n\nPersonal Leave\n\nOct 26\n1 day\nJW\n\nJames Wilson\n\nRemote Work\n\nOct 27\nToday\n\nCelebrations\n\nBirthdays\nNew Joiners\nAnniversaries\n\ud83c\udf82\nNo celebrations today\nWish them all\n\nEvents & Announcement\n\nNo active events or announcements available.\n\nTo-do List\n\nFinish performance reviews\n\nToday\n\nClient sync meeting\n\nMar 28\n\nUpdate documentation\n\nMar 30\n\nRecent Blogs\n\nf\n\nsfsdf\n\nPUBLISHED JUST NOW\nREAD MORE\nHealth and Fitness Trends in 2026\n\nCovers the latest trends in fitness, diet, and mental wellness, helping readers stay updated with modern health practices.\n\nPUBLISHED JUST NOW\nREAD MORE\nThe Rise of Artificial Intelligence\n\nExplores how AI is transforming industries and everyday life, along with the opportunities and challenges it brings.\n\nPUBLISHED JUST NOW\nREAD MORE\nWork-Life Balance in Modern Times\n\nAn insightful article discussing strategies to",
+      "success": true,
+      "totp_step_seen": true,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-01-email-password.png"
+    },
+    {
+      "id": "TC-02-phone-password",
+      "identifier": "9999999991",
+      "url": "https://hoshi3.devel5.neuralit.com/dashboard",
+      "body": "Dashboard\nApproval\nHub\nReports\nSettings\nCalendar\nPeople\nLogout\n\nGood afternoon, Admin User!\n\nSaturday, May 9, 2026\n\nToday's Attendance\n\n02:00 PM, 09 May 2026\n\nTotal Hours\n00:00:00\nRemaining : 09:00 hrs\nPunched In at\n03:14 PM\nCheck Out\nAVG CHECK-OUT\n03:12 PM\nAVG HOURS\n5h 42 min\nAVG CHECK-IN\n09:31 AM\nON-TIME\n25.00 %\n\nAttendance Summary\n\nCurrent\nPrevious\nYearly\n1 on time\n0 work from home\n2 late attendance\n2 absent\n0 leave\n0 on duty\n3\nDAYS\n7\nWORKING\n\nDaily Productivity Summary\n\nPRODUCTIVE\nBREAK\nOVERTIME\n\nTOTAL WORKING\n\n00:00\n\nPRODUCTIVE\n\n00:00\n\nBREAK HOURS\n\n00:00\n\nOVERTIME\n\n00:00\n\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\n23:59\n\nUpcoming Holidays\n\nJUN\n30\n\nIkram Birthday\n\nTUESDAY\n\nTeam Leave\n\nDavid Kim\n\nAnnual Leave\n\nOct 28 - 30\n2 day\n\nMaria Garcia\n\nPersonal Leave\n\nOct 26\n1 day\n\nJames Wilson\n\nRemote Work\n\nOct 27\nToday\n\nCelebrations\n\nBirthdays\nNew Joiners\nAnniversaries\n\ud83c\udf82\nNo celebrations today\nWish them all\n\nEvents & Announcement\n\nNo active events or announcements available.\n\nTo-do List\n\nFinish performance reviews\n\nToday\n\nClient sync meeting\n\nMar 28\n\nUpdate documentation\n\nMar 30\n\nRecent Blogs\n\nf\n\nsfsdf\n\nPUBLISHED JUST NOW\nREAD MORE\nHealth and Fitness Trends in 2026\n\nCovers the latest trends in fitness, diet, and mental wellness, helping readers stay updated with modern health practices.\n\nPUBLISHED JUST NOW\nREAD MORE\nThe Rise of Artificial Intelligence\n\nExplores how AI is transforming industries and everyday life, along with the opportunities and challenges it brings.\n\nPUBLISHED JUST NOW\nREAD MORE\nWork-Life Balance in Modern Times\n\nAn insightful article discussing strategies to maintain ",
+      "success": true,
+      "totp_step_seen": true,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-02-phone-password.png"
+    },
+    {
+      "id": "TC-03-username-password",
+      "identifier": "test-admin",
+      "url": "https://hoshi3.devel5.neuralit.com/dashboard",
+      "body": "Dashboard\nApproval\nHub\nReports\nSettings\nCalendar\nPeople\nLogout\n\nGood afternoon, Admin User!\n\nSaturday, May 9, 2026\n\nToday's Attendance\n\n02:00 PM, 09 May 2026\n\nTotal Hours\n00:00:00\nRemaining : 09:00 hrs\nPunched In at\n03:14 PM\nCheck Out\nAVG CHECK-OUT\n03:12 PM\nAVG HOURS\n5h 42 min\nAVG CHECK-IN\n09:31 AM\nON-TIME\n25.00 %\n\nAttendance Summary\n\nCurrent\nPrevious\nYearly\n1 on time\n0 work from home\n2 late attendance\n2 absent\n0 leave\n0 on duty\n3\nDAYS\n7\nWORKING\n\nDaily Productivity Summary\n\nPRODUCTIVE\nBREAK\nOVERTIME\n\nTOTAL WORKING\n\n00:00\n\nPRODUCTIVE\n\n00:00\n\nBREAK HOURS\n\n00:00\n\nOVERTIME\n\n00:00\n\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\n23:59\n\nUpcoming Holidays\n\nJUN\n30\n\nIkram Birthday\n\nTUESDAY\n\nTeam Leave\n\nDavid Kim\n\nAnnual Leave\n\nOct 28 - 30\n2 day\n\nMaria Garcia\n\nPersonal Leave\n\nOct 26\n1 day\n\nJames Wilson\n\nRemote Work\n\nOct 27\nToday\n\nCelebrations\n\nBirthdays\nNew Joiners\nAnniversaries\n\ud83c\udf82\nNo celebrations today\nWish them all\n\nEvents & Announcement\n\nNo active events or announcements available.\n\nTo-do List\n\nFinish performance reviews\n\nToday\n\nClient sync meeting\n\nMar 28\n\nUpdate documentation\n\nMar 30\n\nRecent Blogs\n\nf\n\nsfsdf\n\nPUBLISHED JUST NOW\nREAD MORE\nHealth and Fitness Trends in 2026\n\nCovers the latest trends in fitness, diet, and mental wellness, helping readers stay updated with modern health practices.\n\nPUBLISHED JUST NOW\nREAD MORE\nThe Rise of Artificial Intelligence\n\nExplores how AI is transforming industries and everyday life, along with the opportunities and challenges it brings.\n\nPUBLISHED JUST NOW\nREAD MORE\nWork-Life Balance in Modern Times\n\nAn insightful article discussing strategies to maintain ",
+      "success": true,
+      "totp_step_seen": true,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-03-username-password.png"
+    },
+    {
+      "id": "TC-04-invalid-password",
+      "identifier": "test-manager",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid credentials\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-04-invalid-password.png"
+    },
+    {
+      "id": "TC-05-email-otp-start",
+      "body": "Enter OTP\nBack\nEmail, Phone or Username\nVerify\nDidn't receive the code?\nResend Code\n(2:00)",
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-05-email-otp-start.png"
+    },
+    {
+      "id": "TC-05-email-otp-success",
+      "url": "https://hoshi3.devel5.neuralit.com/dashboard",
+      "body": "Dashboard\nApproval\nHub\nReports\nSettings\nCalendar\nPeople\nLogout\n\nGood afternoon, Admin User!\n\nSaturday, May 9, 2026\n\nToday's Attendance\n\n02:00 PM, 09 May 2026\n\nTotal Hours\n00:00:00\nRemaining : 09:00 hrs\nPunched In at\n03:14 PM\nCheck Out\nAVG CHECK-OUT\n03:12 PM\nAVG HOURS\n5h 42 min\nAVG CHECK-IN\n09:31 AM\nON-TIME\n25.00 %\n\nAttendance Summary\n\nCurrent\nPrevious\nYearly\n1 on time\n0 work from home\n2 late attendance\n2 absent\n0 leave\n0 on duty\n3\nDAYS\n7\nWORKING\n\nDaily Productivity Summary\n\nPRODUCTIVE\nBREAK\nOVERTIME\n\nTOTAL WORKING\n\n00:00\n\nPRODUCTIVE\n\n00:00\n\nBREAK HOURS\n\n00:00\n\nOVERTIME\n\n00:00\n\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\n23:59\n\nUpcoming Holidays\n\nJUN\n30\n\nIkram Birthday\n\nTUESDAY\n\nTeam Leave\n\nDavid Kim\n\nAnnual Leave\n\nOct 28 - 30\n2 day\n\nMaria Garcia\n\nPersonal Leave\n\nOct 26\n1 day\n\nJames Wilson\n\nRemote Work\n\nOct 27\nToday\n\nCelebrations\n\nBirthdays\nNew Joiners\nAnniversaries\n\ud83c\udf82\nNo celebrations today\nWish them all\n\nEvents & Announcement\n\nNo active events or announcements available.\n\nTo-do List\n\nFinish performance reviews\n\nToday\n\nClient sync meeting\n\nMar 28\n\nUpdate documentation\n\nMar 30\n\nRecent Blogs\n\nf\n\nsfsdf\n\nPUBLISHED JUST NOW\nREAD MORE\nHealth and Fitness Trends in 2026\n\nCovers the latest trends in fitness, diet, and mental wellness, helping readers stay updated with modern health practices.\n\nPUBLISHED JUST NOW\nREAD MORE\nThe Rise of Artificial Intelligence\n\nExplores how AI is transforming industries and everyday life, along with the opportunities and challenges it brings.\n\nPUBLISHED JUST NOW\nREAD MORE\nWork-Life Balance in Modern Times\n\nAn insightful article discussing strategies to maintain ",
+      "success": true,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-05-email-otp-success.png"
+    },
+    {
+      "id": "TC-06-invalid-otp-start",
+      "body": "Enter OTP\nBack\nEmail, Phone or Username\nVerify\nDidn't receive the code?\nResend Code\n(2:00)",
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-06-invalid-otp-start.png"
+    },
+    {
+      "id": "TC-06-invalid-otp",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid OTP. 4 attempt(s) remaining.\nEnter OTP\nBack\nVerify\nDidn't receive the code?\nResend Code\n(1:57)",
+      "success": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-06-invalid-otp.png"
+    },
+    {
+      "id": "TC-08-max-otp-attempt-2",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid OTP. 3 attempt(s) remaining.\nEnter OTP\nBack\nVerify\nDidn't receive the code?\nResend Code\n(1:55)",
+      "success": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-08-max-otp-attempt-2.png"
+    },
+    {
+      "id": "TC-08-max-otp-attempt-3",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid OTP. 2 attempt(s) remaining.\nEnter OTP\nBack\nVerify\nDidn't receive the code?\nResend Code\n(1:52)",
+      "success": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-08-max-otp-attempt-3.png"
+    },
+    {
+      "id": "TC-08-max-otp-attempt-4",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid OTP. 1 attempt(s) remaining.\nEnter OTP\nBack\nVerify\nDidn't receive the code?\nResend Code\n(1:49)",
+      "success": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-08-max-otp-attempt-4.png"
+    },
+    {
+      "id": "TC-08-max-otp-attempt-5",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid OTP. No attempts remaining.\nEnter OTP\nBack\nVerify\nDidn't receive the code?\nResend Code\n(1:46)",
+      "success": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-08-max-otp-attempt-5.png"
+    },
+    {
+      "id": "TC-07-expired-otp-start",
+      "body": "Enter OTP\nBack\nVerify\nDidn't receive the code?\nResend Code\n(2:00)",
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-07-expired-otp-start.png"
+    },
+    {
+      "id": "TC-07-expired-otp",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nOTP expired or not found. Please request a new OTP.\nEnter OTP\nBack\nVerify\nDidn't receive the code?\nResend Code\n(1:57)",
+      "success": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-07-expired-otp.png"
+    },
+    {
+      "id": "TC-12-password-plus-valid-totp",
+      "identifier": "test-admin",
+      "url": "https://hoshi3.devel5.neuralit.com/dashboard",
+      "body": "Dashboard\nApproval\nHub\nReports\nSettings\nCalendar\nPeople\nLogout\n\nGood afternoon, Admin User!\n\nSaturday, May 9, 2026\n\nToday's Attendance\n\n02:01 PM, 09 May 2026\n\nTotal Hours\n00:00:00\nRemaining : 09:00 hrs\nPunched In at\n03:14 PM\nCheck Out\nAVG CHECK-OUT\n03:12 PM\nAVG HOURS\n5h 42 min\nAVG CHECK-IN\n09:31 AM\nON-TIME\n25.00 %\n\nAttendance Summary\n\nCurrent\nPrevious\nYearly\n1 on time\n0 work from home\n2 late attendance\n2 absent\n0 leave\n0 on duty\n3\nDAYS\n7\nWORKING\n\nDaily Productivity Summary\n\nPRODUCTIVE\nBREAK\nOVERTIME\n\nTOTAL WORKING\n\n00:00\n\nPRODUCTIVE\n\n00:00\n\nBREAK HOURS\n\n00:00\n\nOVERTIME\n\n00:00\n\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\n23:59\n\nUpcoming Holidays\n\nJUN\n30\n\nIkram Birthday\n\nTUESDAY\n\nTeam Leave\n\nDavid Kim\n\nAnnual Leave\n\nOct 28 - 30\n2 day\n\nMaria Garcia\n\nPersonal Leave\n\nOct 26\n1 day\n\nJames Wilson\n\nRemote Work\n\nOct 27\nToday\n\nCelebrations\n\nBirthdays\nNew Joiners\nAnniversaries\n\ud83c\udf82\nNo celebrations today\nWish them all\n\nEvents & Announcement\n\nNo active events or announcements available.\n\nTo-do List\n\nFinish performance reviews\n\nToday\n\nClient sync meeting\n\nMar 28\n\nUpdate documentation\n\nMar 30\n\nRecent Blogs\n\nf\n\nsfsdf\n\nPUBLISHED JUST NOW\nREAD MORE\nHealth and Fitness Trends in 2026\n\nCovers the latest trends in fitness, diet, and mental wellness, helping readers stay updated with modern health practices.\n\nPUBLISHED JUST NOW\nREAD MORE\nThe Rise of Artificial Intelligence\n\nExplores how AI is transforming industries and everyday life, along with the opportunities and challenges it brings.\n\nPUBLISHED JUST NOW\nREAD MORE\nWork-Life Balance in Modern Times\n\nAn insightful article discussing strategies to maintain ",
+      "success": true,
+      "totp_step_seen": true,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-12-password-plus-valid-totp.png"
+    },
+    {
+      "id": "TC-13-invalid-totp",
+      "identifier": "test-admin",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid TOTP\nVerify Code\nBack\nVerify",
+      "success": false,
+      "totp_step_seen": true,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-13-invalid-totp.png"
+    },
+    {
+      "id": "TC-14-skip-totp",
+      "identifier": "test-admin",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Verify Code\nBack\nVerify",
+      "success": false,
+      "totp_step_seen": true,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-14-skip-totp.png"
+    },
+    {
+      "id": "TC-21-otp-plus-2fa-start",
+      "body": "Enter OTP\nBack\nVerify\nDidn't receive the code?\nResend Code\n(2:00)",
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-21-otp-plus-2fa-start.png"
+    },
+    {
+      "id": "TC-21-otp-plus-2fa",
+      "url": "https://hoshi3.devel5.neuralit.com/dashboard",
+      "body": "Dashboard\nApproval\nHub\nReports\nSettings\nCalendar\nPeople\nLogout\n\nGood afternoon, Admin User!\n\nSaturday, May 9, 2026\n\nToday's Attendance\n\n02:01 PM, 09 May 2026\n\nTotal Hours\n00:00:00\nRemaining : 09:00 hrs\nPunched In at\n03:14 PM\nCheck Out\nAVG CHECK-OUT\n03:12 PM\nAVG HOURS\n5h 42 min\nAVG CHECK-IN\n09:31 AM\nON-TIME\n25.00 %\n\nAttendance Summary\n\nCurrent\nPrevious\nYearly\n1 on time\n0 work from home\n2 late attendance\n2 absent\n0 leave\n0 on duty\n3\nDAYS\n7\nWORKING\n\nDaily Productivity Summary\n\nPRODUCTIVE\nBREAK\nOVERTIME\n\nTOTAL WORKING\n\n00:00\n\nPRODUCTIVE\n\n00:00\n\nBREAK HOURS\n\n00:00\n\nOVERTIME\n\n00:00\n\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\n23:59\n\nUpcoming Holidays\n\nJUN\n30\n\nIkram Birthday\n\nTUESDAY\n\nTeam Leave\n\nDavid Kim\n\nAnnual Leave\n\nOct 28 - 30\n2 day\n\nMaria Garcia\n\nPersonal Leave\n\nOct 26\n1 day\n\nJames Wilson\n\nRemote Work\n\nOct 27\nToday\n\nCelebrations\n\nBirthdays\nNew Joiners\nAnniversaries\n\ud83c\udf82\nNo celebrations today\nWish them all\n\nEvents & Announcement\n\nNo active events or announcements available.\n\nTo-do List\n\nFinish performance reviews\n\nToday\n\nClient sync meeting\n\nMar 28\n\nUpdate documentation\n\nMar 30\n\nRecent Blogs\n\nf\n\nsfsdf\n\nPUBLISHED JUST NOW\nREAD MORE\nHealth and Fitness Trends in 2026\n\nCovers the latest trends in fitness, diet, and mental wellness, helping readers stay updated with modern health practices.\n\nPUBLISHED JUST NOW\nREAD MORE\nThe Rise of Artificial Intelligence\n\nExplores how AI is transforming industries and everyday life, along with the opportunities and challenges it brings.\n\nPUBLISHED JUST NOW\nREAD MORE\nWork-Life Balance in Modern Times\n\nAn insightful article discussing strategies to maintain ",
+      "success": true,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-21-otp-plus-2fa.png"
+    },
+    {
+      "id": "TC-10-invalid-ldap-credentials",
+      "identifier": "test-admin",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid credentials\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-10-invalid-ldap-credentials.png"
+    },
+    {
+      "id": "TC-11-ldap-email-phone-restriction",
+      "identifier": "test-admin@neuralit.com",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid credentials\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-11-ldap-email-phone-restriction.png"
+    },
+    {
+      "id": "TC-15-max-login-attempt-1",
+      "identifier": "test-manager",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid credentials\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-15-max-login-attempt-1.png"
+    },
+    {
+      "id": "TC-15-max-login-attempt-2",
+      "identifier": "test-manager",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid credentials\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-15-max-login-attempt-2.png"
+    },
+    {
+      "id": "TC-15-max-login-attempt-3",
+      "identifier": "test-manager",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid credentials\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-15-max-login-attempt-3.png"
+    },
+    {
+      "id": "TC-15-max-login-attempt-4",
+      "identifier": "test-manager",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid credentials\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-15-max-login-attempt-4.png"
+    },
+    {
+      "id": "TC-15-max-login-attempt-5",
+      "identifier": "test-manager",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login blocked\nToo many failed attempts. Retry in 15m.\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\n\nToo many failed attempts. Retry in 14m 58s.\n\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-15-max-login-attempt-5.png"
+    },
+    {
+      "id": "TC-16-block-duration-enforcement",
+      "identifier": "test-manager",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login blocked\nToo many failed attempts. Retry in 14m 55s.\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\n\nToo many failed attempts. Retry in 14m 53s.\n\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-16-block-duration-enforcement.png"
+    },
+    {
+      "id": "TC-17-captcha-trigger-attempt-1",
+      "identifier": "test-general",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid credentials\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-17-captcha-trigger-attempt-1.png"
+    },
+    {
+      "id": "TC-17-captcha-trigger-attempt-2",
+      "identifier": "test-general",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Login Failed\nInvalid credentials\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-17-captcha-trigger-attempt-2.png"
+    },
+    {
+      "id": "TC-17-captcha-trigger-attempt-3",
+      "identifier": "test-general",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Welcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-17-captcha-trigger-attempt-3.png"
+    },
+    {
+      "id": "TC-18-invalid-missing-captcha-token",
+      "identifier": "test-general",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Welcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-18-invalid-missing-captcha-token.png"
+    },
+    {
+      "id": "TC-20-disabled-username-identifier",
+      "identifier": "test-admin",
+      "url": "https://hoshi3.devel5.neuralit.com/login",
+      "body": "Error\nPlease enter a valid email or phone.\nWelcome Back\nEmail or Phone\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "success": false,
+      "totp_step_seen": false,
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-20-disabled-username-identifier.png"
+    },
+    {
+      "id": "TC-19-invalid-format-sql-like",
+      "body": "Error\nPlease enter a valid email, phone or username.\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/TC-19-invalid-format-sql-like.png"
+    },
+    {
+      "id": "NEG-empty-fields",
+      "body": "Error\nPlease enter your username or email.\nWelcome Back\nEmail, Phone or Username\nLogin with OTP\nForgot password?\nLog In\n\nor",
+      "screenshot": "final_evidence/runs/final_auth_full_run/20260509_140023/screenshots/NEG-empty-fields.png"
+    }
+  ],
+  "db_evidence": {
+    "tc05_otp": {
+      "ov_id": 549,
+      "ov_user_id": 1,
+      "ov_identifier": "test-admin",
+      "ov_attempts": 0,
+      "ov_max_attempts": 5,
+      "ov_created_at": "2026-05-09 08:30:53",
+      "ov_expires_at": "2026-05-09 08:35:53",
+      "ttl_seconds": 300,
+      "ov_is_used": 0,
+      "ov_purpose": "login_primary",
+      "ov_channel": "email",
+      "known_otp": "246810",
+      "hash_prefix": "$2y$12$BBSLk"
+    },
+    "tc06_otp": {
+      "ov_id": 550,
+      "ov_user_id": 3,
+      "ov_identifier": "test-manager",
+      "ov_attempts": 0,
+      "ov_max_attempts": 5,
+      "ov_created_at": "2026-05-09 08:31:02",
+      "ov_expires_at": "2026-05-09 08:36:02",
+      "ttl_seconds": 300,
+      "ov_is_used": 0,
+      "ov_purpose": "login_primary",
+      "ov_channel": "email",
+      "known_otp": "246810",
+      "hash_prefix": "$2y$12$V73Js"
+    },
+    "tc08_final_otp": {
+      "ov_id": 550,
+      "ov_user_id": 3,
+      "ov_identifier": "test-manager",
+      "ov_attempts": 5,
+      "ov_max_attempts": 5,
+      "ov_created_at": "2026-05-09 08:31:02",
+      "ov_expires_at": "2026-05-09 08:36:02",
+      "ttl_seconds": 300,
+      "ov_is_used": 0,
+      "ov_purpose": "login_primary",
+      "ov_channel": "email"
+    },
+    "tc07_otp_expired": {
+      "ov_id": 551,
+      "ov_user_id": 1,
+      "ov_identifier": "test-admin",
+      "ov_attempts": 0,
+      "ov_max_attempts": 5,
+      "ov_created_at": "2026-05-09 08:31:18",
+      "ov_expires_at": "2000-01-01 00:00:00",
+      "ttl_seconds": -831630678,
+      "ov_is_used": 0,
+      "ov_purpose": "login_primary",
+      "ov_channel": "email",
+      "known_otp": "246810",
+      "hash_prefix": "$2y$12$D2IhA"
+    },
+    "admin_totp_secret_present": true,
+    "tc21_otp": {
+      "ov_id": 552,
+      "ov_user_id": 1,
+      "ov_identifier": "test-admin",
+      "ov_attempts": 0,
+      "ov_max_attempts": 5,
+      "ov_created_at": "2026-05-09 08:31:43",
+      "ov_expires_at": "2026-05-09 08:36:43",
+      "ttl_seconds": 300,
+      "ov_is_used": 0,
+      "ov_purpose": "login_primary",
+      "ov_channel": "email",
+      "known_otp": "246810",
+      "hash_prefix": "$2y$12$rlxFI"
+    },
+    "tc15_blocked_user": [
+      {
+        "user_id": 3,
+        "failed_login_attempts": 5,
+        "failed_captcha_attempts": 0,
+        "login_blocked_until": "2026-05-09 14:17:19"
+      }
+    ]
+  },
+  "issues": [],
+  "initial_snapshot": {
+    "settings": [
+      {
+        "ls_id": 80,
+        "ls_allow_email": 1,
+        "ls_allow_phone": 1,
+        "ls_allow_username": 1,
+        "ls_enable_password_login": 1,
+        "ls_enable_otp_login": 1,
+        "ls_enable_ldap_login": 1,
+        "ls_otp_email_enabled": 1,
+        "ls_otp_sms_enabled": 0,
+        "ls_otp_whatsapp_enabled": 0,
+        "ls_enable_2fa": 1,
+        "ls_2fa_totp_enabled": 1,
+        "ls_2fa_email_otp_enabled": 0,
+        "ls_2fa_sms_otp_enabled": 0,
+        "ls_2fa_whatsapp_otp_enabled": 0,
+        "ls_max_login_retries": 5,
+        "ls_login_block_duration_sec": 900,
+        "ls_max_otp_retries": 5,
+        "ls_otp_expiry_sec": 300,
+        "ls_enable_captcha": 1,
+        "ls_max_captcha_attempts": 3,
+        "ls_active": 1,
+        "ls_version": 79
+      }
+    ],
+    "users": [
+      {
+        "user_id": 1,
+        "username": "test-admin",
+        "email": "test-admin@neuralit.com",
+        "hash_prefix": "$2b$12$Vbrmp",
+        "failed_login_attempts": 0,
+        "failed_captcha_attempts": 0,
+        "login_blocked_until": null,
+        "ud_phone_number": "9999999991",
+        "ud_ldap_flag": 0,
+        "ud_ldap_id": null
+      },
+      {
+        "user_id": 2,
+        "username": "test-general",
+        "email": "test-general@neuralit.com",
+        "hash_prefix": "$2b$12$Vbrmp",
+        "failed_login_attempts": 0,
+        "failed_captcha_attempts": 0,
+        "login_blocked_until": null,
+        "ud_phone_number": "9999999992",
+        "ud_ldap_flag": 0,
+        "ud_ldap_id": null
+      },
+      {
+        "user_id": 3,
+        "username": "test-manager",
+        "email": "test-manager@neuralit.com",
+        "hash_prefix": "$2b$12$Vbrmp",
+        "failed_login_attempts": 0,
+        "failed_captcha_attempts": 0,
+        "login_blocked_until": null,
+        "ud_phone_number": "9999999993",
+        "ud_ldap_flag": 0,
+        "ud_ldap_id": null
+      }
+    ],
+    "totp": [
+      {
+        "uts_user_id": 1,
+        "uts_enabled": 1,
+        "secret_prefix": "JBSWY3DPEHPK3PXP"
+      }
+    ]
+  },
+  "final_snapshot": {
+    "settings": [
+      {
+        "ls_id": 87,
+        "ls_allow_email": 1,
+        "ls_allow_phone": 1,
+        "ls_allow_username": 1,
+        "ls_enable_password_login": 1,
+        "ls_enable_otp_login": 1,
+        "ls_enable_ldap_login": 1,
+        "ls_otp_email_enabled": 1,
+        "ls_otp_sms_enabled": 0,
+        "ls_otp_whatsapp_enabled": 0,
+        "ls_enable_2fa": 1,
+        "ls_2fa_totp_enabled": 1,
+        "ls_2fa_email_otp_enabled": 0,
+        "ls_2fa_sms_otp_enabled": 0,
+        "ls_2fa_whatsapp_otp_enabled": 0,
+        "ls_max_login_retries": 5,
+        "ls_login_block_duration_sec": 900,
+        "ls_max_otp_retries": 5,
+        "ls_otp_expiry_sec": 300,
+        "ls_enable_captcha": 1,
+        "ls_max_captcha_attempts": 3,
+        "ls_active": 1,
+        "ls_version": 86
+      }
+    ],
+    "users": [
+      {
+        "user_id": 1,
+        "username": "test-admin",
+        "email": "test-admin@neuralit.com",
+        "hash_prefix": "$2b$12$jw/E6",
+        "failed_login_attempts": 0,
+        "failed_captcha_attempts": 0,
+        "login_blocked_until": null,
+        "ud_phone_number": "9999999991",
+        "ud_ldap_flag": 0,
+        "ud_ldap_id": null
+      },
+      {
+        "user_id": 2,
+        "username": "test-general",
+        "email": "test-general@neuralit.com",
+        "hash_prefix": "$2b$12$jw/E6",
+        "failed_login_attempts": 0,
+        "failed_captcha_attempts": 0,
+        "login_blocked_until": null,
+        "ud_phone_number": "9999999992",
+        "ud_ldap_flag": 0,
+        "ud_ldap_id": null
+      },
+      {
+        "user_id": 3,
+        "username": "test-manager",
+        "email": "test-manager@neuralit.com",
+        "hash_prefix": "$2b$12$jw/E6",
+        "failed_login_attempts": 0,
+        "failed_captcha_attempts": 0,
+        "login_blocked_until": null,
+        "ud_phone_number": "9999999993",
+        "ud_ldap_flag": 0,
+        "ud_ldap_id": null
+      }
+    ],
+    "totp": [
+      {
+        "uts_user_id": 1,
+        "uts_enabled": 1,
+        "secret_prefix": "JBSWY3DPEHPK3PXP"
+      }
+    ]
+  },
+  "finished_at": "2026-05-09T14:03:00",
+  "video_files": [
+    "final_evidence/runs/final_auth_full_run/20260509_140023/videos/page@d4a5cc552b71f7f4737dfd0e6391dc67.webm"
+  ]
+}

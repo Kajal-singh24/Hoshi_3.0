@@ -1,0 +1,18 @@
+{
+  "category": "7.5 Security Testing",
+  "run_id": "20260508_190647",
+  "created_at": "2026-05-08T19:08:48",
+  "video": "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/videos/7.5_Security_Testing_20260508_190647.webm",
+  "screenshots": [
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-block-duration.png",
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-captcha-trigger-1.png",
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-captcha-trigger-2.png",
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-captcha-trigger-3.png",
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-invalid-missing-captcha.png",
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-max-login-1.png",
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-max-login-2.png",
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-max-login-3.png",
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-max-login-4.png",
+    "final_evidence/category_runs/7.5_Security_Testing/20260508_190647/screenshots/CAT-7.5-max-login-5.png"
+  ]
+}
